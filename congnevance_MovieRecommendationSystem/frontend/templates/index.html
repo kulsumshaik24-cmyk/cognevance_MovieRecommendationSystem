@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎬 Movie Recommendation System</h1>
+
+    <form method="POST" class="filter-form">
+        <div class="search-box">
+            <input type="text" name="movie" placeholder="Enter Movie Name (e.g., Toy Story, Matrix, Avengers)" {% if searched_movie %} value="{{ searched_movie }}" {% endif %}>
+        </div>
+        
+        <div class="filter-row">
+            <div class="filter-group">
+                <label for="genre">Genre:</label>
+                <select name="genre" id="genre">
+                    <option value="All" {% if selected_genre == 'All' %}selected{% endif %}>All Genres</option>
+                    <option value="Action" {% if selected_genre == 'Action' %}selected{% endif %}>Action</option>
+                    <option value="Adventure" {% if selected_genre == 'Adventure' %}selected{% endif %}>Adventure</option>
+                    <option value="Comedy" {% if selected_genre == 'Comedy' %}selected{% endif %}>Comedy</option>
+                    <option value="Horror" {% if selected_genre == 'Horror' %}selected{% endif %}>Horror</option>
+                    <option value="Sci-Fi" {% if selected_genre == 'Sci-Fi' %}selected{% endif %}>Sci-Fi</option>
+                    <option value="Romance" {% if selected_genre == 'Romance' %}selected{% endif %}>Romance</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="min_rating">Minimum Rating:</label>
+                <select name="min_rating" id="min_rating">
+                    <option value="1" {% if selected_rating == '1' %}selected{% endif %}>⭐ 1+ Stars</option>
+                    <option value="2" {% if selected_rating == '2' %}selected{% endif %}>⭐⭐ 2+ Stars</option>
+                    <option value="3" {% if selected_rating == '3' %}selected{% endif %}>⭐⭐⭐ 3+ Stars</option>
+                    <option value="4" {% if selected_rating == '4' %}selected{% endif %}>⭐⭐⭐⭐ 4+ Stars</option>
+                    <option value="5" {% if selected_rating == '5' %}selected{% endif %}>⭐⭐⭐⭐⭐ 5 Stars</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Find Recommendations</button>
+    </form>
+
+    {% if has_searched and not recommendations %}
+        <div class="alert-box">
+            <p>Could not find any movies matching your combined criteria. Try adjusting your fields or search term!</p>
+        </div>
+    {% elif recommendations %}
+        <h2>🍿 Recommended Results</h2>
+        
+        <div class="movie-grid">
+            {% for item in recommendations %}
+                <div class="movie-card">
+                    <div class="movie-cover" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('{{ item.poster_url }}'); background-size: cover; background-position: center;">
+                        <div class="genre-tag">{{ item.genres }}</div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>{{ item.title }}</h3>
+                        <div class="rating-badge">Avg Rating: ⭐ {{ item.avg_rating }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
